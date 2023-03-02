@@ -12,33 +12,70 @@ Dans un premier temps, l’application permettra uniquement la gestion de son st
 title: Entity diagram
 ---
 erDiagram
-    Food 1--1+ SealedStock : "sealed stock"
-    Food 1--1+ UnitStock : "unit stock"
-    Food {
-        integer id PK
-        string name
-    }
-    SealedStock {
-        integer id PK
-        integer foodId FK
-        integer locationId FK
-        string barCode
-        string brand
-        number quantity
-        QuantityUnitEnum unit
-        Date expiryDate
-        Date purchaseDate
-    }
-    UnitStock {
-        integer id PK
-        integer foodId FK
-        integer locationId FK
-        number quantity
-        QuantityUnitEnum unit
-        Date expiryDate
-        Date purchaseDate
-    }
+Food 1--1+ SealedStock : "sealed stock"
+Food 1--1+ UnitStock : "unit stock"
+Food 1--1+ LooseContainer : "loose stock"
+SealedStock 1--1 Location: "located"
+UnitStock 1--1 Location: "located"
+LooseContainer 1--1 Location: "located"
+LooseContainer zero or one--zero or one CustomBarCode: "identify"
+Food 0+--0+ FoodCategory: "identify"
 
+Food {
+integer id PK
+string name
+FoodCategory[] categories
+}
+
+SealedStock {
+integer id PK
+integer foodId FK
+integer locationId FK
+string barCode
+string brand
+number quantity
+QuantityUnitEnum unit
+Date expiryDate
+Date purchaseDate
+}
+
+UnitStock {
+integer id PK
+integer foodId FK
+integer locationId FK
+number quantity
+QuantityUnitEnum unit
+Date expiryDate
+Date purchaseDate
+}
+
+LooseContainer {
+integer id PK
+integer foodId FK
+integer locationId FK
+integer customBarCode FK "nullable"
+integer fullQuantity
+QuantityUnitEnum unit
+float currentPercentage
+}
+
+Location {
+integer id PK
+string name
+}
+
+CustomBarCode {
+string code PK
+integer looseContainerId FK "nullable"
+string color
+}
+
+FoodCategory {
+integer id PK
+string translateKey "nullable"
+string customName "nullable"
+Food[] foods
+}
 ```
 
 ## Ecrans
