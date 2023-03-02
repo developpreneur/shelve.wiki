@@ -8,7 +8,7 @@ Dans un premier temps, l’application permettra uniquement la gestion de son st
 
 ## Cas d'utilisation de l'application
 FigJam disponible [ici](https://www.figma.com/file/BDeNh7TvrQVKYh7GyBTa2g/Gestion-de-stock?node-id=0%3A1&t=HP7i1XoMv61Zjgcf-1)
-![image](https://user-images.githubusercontent.com/23578924/222578488-903f3c31-42ac-47cf-a111-dec6f8f52190.png)
+<img width="2770" alt="Gestion de stock" src="https://user-images.githubusercontent.com/23578924/222578788-fa7532fb-0277-4cad-a81f-52073a2253e4.png">
 
 ## Relation entre les entités
 ```mermaid
