@@ -77,6 +77,7 @@ string customName "nullable"
 Food[] foods
 }
 ```
+Où `QuantityUnitEnum` serait une énumération de : `GRAM`, `LITER` et `UNIT`
 
 ## Ecrans
 
