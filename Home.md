@@ -23,7 +23,7 @@ SealedStock 1--1 Location: "located"
 UnitStock 1--1 Location: "located"
 LooseContainer 1--1 Location: "located"
 LooseContainer zero or one--zero or one CustomBarCode: "identify"
-Food 0+--0+ FoodCategory: "identify"
+Food 0+--0+ FoodCategory: "groups"
 
 Food {
 integer id PK
