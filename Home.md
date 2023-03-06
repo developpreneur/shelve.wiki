@@ -83,6 +83,70 @@ Food[] foods
 ```
 Où `QuantityUnitEnum` est une énumération de : `GRAM`, `LITER` et `UNIT`
 
+## Entitées GraphQL
+
+```mermaid
+---
+title: Type GraphQL
+---
+classDiagram
+
+class Food {
+Int! id
+String! name
+[SealedStock!]! sealedStockList
+[UnitStock!]! unitStockList
+[LooseContainer!]! looseContainers
+[FoodCategory!]! categories
+}
+
+class SealedStock {
+Int! id
+Food! food
+Location! location
+String! barCode
+String! brand
+Quantity! quantity
+String! expiryDate
+String! purchaseDate
+}
+
+class UnitStock {
+Int! id
+Food! food
+Location! location
+Quantity! quantity
+String! expiryDate
+String! purchaseDate
+}
+
+class LooseContainer {
+Int! id
+Food! food
+Location! location
+CustomBarCode customBarCode
+Quantity! fullQuantity
+Float! currentPercentage
+}
+
+class Quantity {
+Float! value
+QuantityUnit! unit
+}
+
+class QuantityUnit {
+GRAM
+LITER
+UNIT
+}
+
+class CustomBarCode {
+String! code
+LooseContainer looseContainer
+String! color
+}
+```
+
 ## Ecrans
 
 Une maquette des écrans est en cours de réalisation sur Figma. Si vous avez des compétences en design et souhaitez collaborer, [contactez-moi](https://discord.gg/k5Ejre7k) 😁.
