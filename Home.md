@@ -91,6 +91,18 @@ title: Type GraphQL
 ---
 classDiagram
 
+Food "1" -- "0..n" SealedStock
+Food "1" -- "0..n" UnitStock
+Food "1" -- "0..n" LooseContainer
+Food "0..n" -- "0..n" FoodCategory
+Location "1" -- "0..n" SealedStock
+Location "1" -- "0..n" UnitStock
+Location "1" -- "0..n" LooseContainer
+LooseContainer "0..1" -- "0..1" CustomBarCode
+SealedStock --> "1" Quantity
+UnitStock --> "1" Quantity
+LooseContainer --> "1" Quantity
+
 class Food {
 Int! id
 String! name
@@ -98,6 +110,13 @@ String! name
 [UnitStock!]! unitStockList
 [LooseContainer!]! looseContainers
 [FoodCategory!]! categories
+}
+
+class FoodCategory {
+Int! id
+String translateKey
+String customName
+[Food!]! foods
 }
 
 class SealedStock {
@@ -127,6 +146,14 @@ Location! location
 CustomBarCode customBarCode
 Quantity! fullQuantity
 Float! currentPercentage
+}
+
+class Location {
+Int! id
+String! name
+[SealedStock!]! sealedStockList
+[UnitStock!]! unitStockList
+[LooseContainer!]! looseContainers
 }
 
 class Quantity {
