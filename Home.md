@@ -7,6 +7,8 @@ Il s’agit d’une application permettant de gérer son stocks alimentaire afin
 Dans un premier temps, l’application permettra uniquement la gestion de son stock (ajout et retrait d'aliments). Des itérations futures sont prévu afin de rajouter des fonctionnalités supplémentaires.
 
 ## Cas d'utilisation de l'application
+L'état d'avancement de l'implémentation est consultable [ici](/Jintus-live-projects/shelve/issues/11)
+
 FigJam disponible [ici](https://www.figma.com/file/BDeNh7TvrQVKYh7GyBTa2g/Gestion-de-stock?node-id=0%3A1&t=HP7i1XoMv61Zjgcf-1)
 <img width="2770" alt="Gestion de stock" src="https://user-images.githubusercontent.com/23578924/222578788-fa7532fb-0277-4cad-a81f-52073a2253e4.png">
 
