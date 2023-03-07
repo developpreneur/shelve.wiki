@@ -161,6 +161,27 @@ String! code
 LooseContainer looseContainer
 String! color
 }
+
+class ProductInformation {
+String! code
+String! brand
+String! name
+}
+
+class Query {
+productsInformation(barCodes: [String!]!) [ProductInformation!]!
+}
+
+class CreateFoodInput {
+String! name
+[Int!]! categoryIds
+}
+
+
+
+class Mutation {
+createFood(food: CreateFoodInput) Food!
+}
 ```
 
 ## Ecrans
