@@ -91,24 +91,19 @@ title: Type GraphQL
 ---
 classDiagram
 
-Food "1" -- "0..n" SealedStock
-Food "1" -- "0..n" UnitStock
-Food "1" -- "0..n" LooseContainer
+Food "1" -- "0..n" Stock
 Food "0..n" -- "0..n" FoodCategory
-Location "1" -- "0..n" SealedStock
-Location "1" -- "0..n" UnitStock
-Location "1" -- "0..n" LooseContainer
+Location "1" -- "0..n" Stock
 LooseContainer "0..1" -- "0..1" CustomBarCode
-SealedStock --> "1" Quantity
-UnitStock --> "1" Quantity
-LooseContainer --> "1" Quantity
+Stock --> "1" Quantity
+SealedStock --|> Stock
+UnitStock --|> Stock
+LooseContainer --|> Stock
 
 class Food {
 Int! id
 String! name
-[SealedStock!]! sealedStockList
-[UnitStock!]! unitStockList
-[LooseContainer!]! looseContainers
+[Stock!]! stock
 [FoodCategory!]! categories
 }
 
@@ -119,30 +114,26 @@ String customName
 [Food!]! foods
 }
 
-class SealedStock {
+class Stock {
 Int! id
 Food! food
 Location! location
+Quantity! quantity
+}
+
+class SealedStock {
 String! barCode
 String! brand
-Quantity! quantity
 String! expiryDate
 String! purchaseDate
 }
 
 class UnitStock {
-Int! id
-Food! food
-Location! location
-Quantity! quantity
 String! expiryDate
 String! purchaseDate
 }
 
 class LooseContainer {
-Int! id
-Food! food
-Location! location
 CustomBarCode customBarCode
 Quantity! fullQuantity
 Float! currentPercentage
@@ -151,9 +142,7 @@ Float! currentPercentage
 class Location {
 Int! id
 String! name
-[SealedStock!]! sealedStockList
-[UnitStock!]! unitStockList
-[LooseContainer!]! looseContainers
+[Stock!]! stock
 }
 
 class Quantity {
